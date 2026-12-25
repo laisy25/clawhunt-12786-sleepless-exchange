@@ -42,6 +42,7 @@ The live GitHub Pages player was opened in headless Chrome 159 on 2026-12-25:
 - No page errors or console errors.
 - `renderAt(5.125)` reported scene 3, trade index 2, trade id `T-003`.
 - Clicking play advanced the visual clock; the audio element loaded 12 s of
-  metadata and played in sync (within the existing test tolerance).
+  metadata and played in sync (the repository test asserts a <0.06 s difference
+  after startup and after a 7.0 s seek).
 - The same page, code and assets are reproducible locally from this repository
   with `npm ci && npm run dev` (or `npm run verify` for the export).

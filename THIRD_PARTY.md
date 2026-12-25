@@ -47,14 +47,15 @@ only local files. No CDN, analytics, remote font, or remote image is used.
 
 OFL 1.1 does not contain a field-of-use restriction: it grants permission to
 use, study, copy, merge, embed, modify, redistribute, and sell the font software
-subject to its attribution/redistribution conditions. This package relies on
-OFL 1.1 for using and distributing the unmodified fonts, including use in
-rendering and in model training/evaluation where the font is used as an input or
-rendering resource. The fonts are **not** relicensed under MIT or CC BY 4.0.
-If you redistribute the font files themselves or modified versions, follow OFL:
-keep copyright/licence notices, and do not use reserved font names for modified
-versions. This is our licence reading, not legal advice; counsel should confirm
-for a commercial training/distribution program.
+subject to its conditions. Those conditions include copyright/licence notices,
+including the licence with the Font Software, not using reserved font names for
+modified versions, and not selling the Font Software by itself. This package
+relies on OFL 1.1 for using and distributing the unmodified fonts, including use
+in rendering and in model training/evaluation where the font is used as an input
+or rendering resource. The fonts are **not** relicensed under MIT or CC BY 4.0.
+If you redistribute the font files themselves or modified versions, follow OFL.
+This is our licence reading, not legal advice; counsel should confirm for a
+commercial training/distribution program.
 
 ### H.264/AAC and FFmpeg
 

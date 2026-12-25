@@ -150,7 +150,7 @@ test('reference acceptance', { timeout: 420000 }, async (t) => {
     await t.test('play / pause / restart controls drive the clock', async () => {
       await page.evaluate(() => window.__flash.renderAt(0));
       await page.locator('#playBtn').click();
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(900);
       const playing = await page.evaluate(() => window.__flash.getState());
       assert.equal(playing.playing, true);
       assert.ok(playing.time > 0.4, `time should advance, got ${playing.time}`);
@@ -171,7 +171,11 @@ test('reference acceptance', { timeout: 420000 }, async (t) => {
       const state = await page.evaluate(() => window.__flash.getState());
       assert.equal(state.playing, true);
       assert.equal(state.audio.paused, false, 'audio should be playing after a trusted click');
-      assert.ok(Math.abs(state.audio.currentTime - state.time) < 0.3, `audio ${state.audio.currentTime} vs visual ${state.time}`);
+      assert.ok(Math.abs(state.audio.currentTime - state.time) < 0.06, `audio ${state.audio.currentTime} vs visual ${state.time}`);
+      await page.evaluate(() => window.__flash.seekTo(7.0));
+      await page.waitForTimeout(450);
+      const afterSeek = await page.evaluate(() => window.__flash.getState());
+      assert.ok(Math.abs(afterSeek.audio.currentTime - afterSeek.time) < 0.06, `after seek audio ${afterSeek.audio.currentTime} vs visual ${afterSeek.time}`);
       await page.locator('#playBtn').click();
     });
 
@@ -349,7 +353,7 @@ test('reference acceptance', { timeout: 420000 }, async (t) => {
       normal.on('pageerror', (error) => normalErrors.push(error.message));
       await normal.goto(`${server.url}/reference/`, { waitUntil: 'load' });
       await waitReady(normal);
-      await normal.waitForTimeout(500);
+      await normal.waitForTimeout(800);
       const auto = await normal.evaluate(() => window.__flash.getState());
       assert.equal(auto.playing, true);
       assert.ok(auto.time > 0.2);

@@ -2,7 +2,8 @@
 
 **SPDX-License-Identifier: CC-BY-4.0**
 
-Copyright (c) 2026 Sleepless Exchange task authors
+Copyright (c) 2026 Sleepless Exchange task authors, to the extent copyright
+exists in this AI-assisted work
 
 The original media and data in this task package are released under the
 Creative Commons Attribution 4.0 International licence (CC BY 4.0). The full
@@ -47,9 +48,12 @@ Suggested attribution:
    for this exercise. The barcode is decorative and labelled `NOT A TICKET`; it
    is not scannable and encodes no URL or ticket identifier.
 3. **No human authorship is claimed.** The copy, data, visuals, audio and code
-   were made by an AI agent for this task. The licence is granted to the extent
-   permitted by law; it does not assert a human designer or professional
-   credential.
+   were made by an AI agent for this task. Some jurisdictions may not recognize
+   copyright in AI-generated works; this package does not assert such rights.
+   The licence is granted only to the extent rights exist and is not a warranty
+   of title. Where no copyright exists, the authors' statement is a statement of
+   permitted use, not a statutory licence. No human designer or professional
+   credential is asserted.
 4. The styleframes are target frames rendered from the reference
    implementation. The production order is: concept/content/design tokens →
    renderer → target frames → MP4. They are output-derived inputs-for-review,

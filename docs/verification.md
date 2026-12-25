@@ -98,7 +98,7 @@ ffmpeg -i inputs/audio/sleepless-exchange.wav -af astats -f null -
 
 - PCM s16le，48,000 Hz，2 channels，时长 12.000000 s，2,304,044 bytes。
 - 峰值约 −2.41 dBFS，RMS 约 −16.72 dB，无削波；生成脚本无采样，峰值限制在 0.94 以下。
-- 浏览器 `Audio` 的 `loadedmetadata` 为 12 s；点击播放后 `audio.currentTime` 与画面时钟差 < 0.3 s（测试断言）。
+- 浏览器 `Audio` 的 `loadedmetadata` 为 12 s；测试点击播放后比较 `audio.currentTime` 与画面时钟，启动后差值 < 0.06 s，seek 到 7.0 s 后 450 ms 再比较仍 < 0.06 s。画面时钟等待音频 `play()` 真正开始后才启动，避免冷启动时 0.2 s 级固定领先；tick 中漂移纠正阈值为 0.04 s。
 
 音频为机器合成的电子底轨；未做专业监听/混音评价，不声称录音棚级音质。
 

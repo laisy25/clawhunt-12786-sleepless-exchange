@@ -184,8 +184,8 @@
     },
     {
       "path": "reference/src/main.js",
-      "bytes": 19812,
-      "sha256": "089770b519c0f11532f7b3d9576b3537f66e7dc97e58b25e9c474b9551769dc4",
+      "bytes": 20520,
+      "sha256": "1fb1f69d41b5c9ca41bdc8b40902baaee3edf18da17980d77da6359f633769e1",
       "license": "MIT"
     },
     {
@@ -244,8 +244,8 @@
     },
     {
       "path": "tests/acceptance.test.mjs",
-      "bytes": 21822,
-      "sha256": "c210e365bfd81597deeddbe47e41abe079bbaa6fe615e74b6e0698d18eb5682b",
+      "bytes": 22159,
+      "sha256": "d65eac9fccdac99a7bc30f3dcf91d62e6e6d17ade4e32933866d8509510baaf7",
       "license": "MIT"
     },
     {

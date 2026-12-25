@@ -64,6 +64,7 @@ let anchorTime = 0;
 let lastScene = -1;
 let lastTrade = -2;
 let soundHintShown = false;
+let playbackToken = 0;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(window.location.search);
 
@@ -318,7 +319,7 @@ function tick(now) {
 
   if (audio && state.playing && audio.readyState >= 1) {
     const drift = Math.abs(audio.currentTime - state.time);
-    if (drift > 0.35) {
+    if (drift > 0.04) {
       try { audio.currentTime = state.time; } catch { /* ignore */ }
     }
   }
@@ -331,23 +332,44 @@ function tick(now) {
 function startPlayback({ autoplay = false } = {}) {
   if (!state.ready || state.playing) return;
   if (state.time >= DURATION - 0.001) state.time = 0;
+  const token = ++playbackToken;
   state.playing = true;
   anchorNow = performance.now();
   anchorTime = state.time;
-  playAudio().catch(() => {
+  updateUI();
+
+  const begin = () => {
+    if (token !== playbackToken || !state.playing) return;
+    anchorNow = performance.now();
+    // Starting the visual clock only when media playback has actually begun
+    // avoids a persistent audio lead of 0.2 s+ on cold media startup. A shared
+    // late start is coordinated; the clock then follows elapsed time with a
+    // tight correction threshold in tick().
+    anchorTime = audio && !audio.paused ? audio.currentTime : state.time;
+    if (!raf) raf = window.requestAnimationFrame(tick);
+    updateUI();
+  };
+
+  if (!audio) {
+    begin();
+    return;
+  }
+  playAudio().then(begin).catch(() => {
+    if (token !== playbackToken) return;
     if (autoplay && !state.muted) {
       audio.muted = true;
       state.muted = true;
       showSoundHint();
       updateTransport();
-      playAudio().catch(() => {});
+      playAudio().then(begin).catch(begin);
+      return;
     }
+    begin();
   });
-  if (!raf) raf = window.requestAnimationFrame(tick);
-  updateUI();
 }
 
 function stopPlayback() {
+  playbackToken += 1;
   state.playing = false;
   if (raf) {
     window.cancelAnimationFrame(raf);
