@@ -1,0 +1,134 @@
+{
+  "generator": "scripts/export.mjs",
+  "startedAt": "2026-12-24T19:25:16.590Z",
+  "durationSeconds": 12,
+  "fps": 30,
+  "framesExpected": 360,
+  "stills": [
+    {
+      "index": 1,
+      "time": 0.75,
+      "filename": "kf-01-0.75s.png",
+      "scene": "countdown",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 1195951,
+      "sha256": "7010cf3923f732180f240bbba1c498f60bf1d506ef53fcc5188dea6d7ed20283"
+    },
+    {
+      "index": 2,
+      "time": 2.25,
+      "filename": "kf-02-2.25s.png",
+      "scene": "title",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 2021850,
+      "sha256": "0b095046debc96e1ad8769a778685c1ad81065cbaed7ac5c520926041d314bdd"
+    },
+    {
+      "index": 3,
+      "time": 3.75,
+      "filename": "kf-03-3.75s.png",
+      "scene": "exchange",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 2187149,
+      "sha256": "cfaeb5f5988ea6c0d9a9d9c96e55dffc479c39bd5829f948643c243b2de3ceda"
+    },
+    {
+      "index": 4,
+      "time": 4.625,
+      "filename": "kf-04-4.625s.png",
+      "scene": "trades",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 1271943,
+      "sha256": "6632aa4570c79ca1cda48d45ba1182233ce427a896b09d2f683ffdc833384aa2"
+    },
+    {
+      "index": 5,
+      "time": 6.75,
+      "filename": "kf-05-6.75s.png",
+      "scene": "hours",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 1227508,
+      "sha256": "2c960bdfee90bac190e573dbeb3115d3e32a7aeeb498d57244b93d4926aef9b2"
+    },
+    {
+      "index": 6,
+      "time": 8.25,
+      "filename": "kf-06-8.25s.png",
+      "scene": "venue",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 1829362,
+      "sha256": "65d1da1e953e70adfe4910954a8b5cd225e3a060b2acf52a49e1de3df51ced9c"
+    },
+    {
+      "index": 7,
+      "time": 9.55,
+      "filename": "kf-07-9.55s.png",
+      "scene": "flash",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 1206703,
+      "sha256": "bb67b98422a650fad6f092878c83b7b83a3aab322a7bb7ec1f25b6d3203f24e6"
+    },
+    {
+      "index": 8,
+      "time": 11.05,
+      "filename": "kf-08-11.05s.png",
+      "scene": "lockup",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 2052479,
+      "sha256": "78a8810eab7d14c61535191e6aa27a429ae903f6ca9d88150cfb6b62f490ae56"
+    }
+  ],
+  "video": {
+    "filename": "sleepless-exchange-1080x1920-30fps.mp4",
+    "path": "out/sleepless-exchange-1080x1920-30fps.mp4",
+    "bytes": 6605434,
+    "sha256": "12417b6000feb58f5a8ee06ee6329d96ba75312cb18626859274d85b05e8f9fe",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "r_frame_rate": "30/1",
+          "nb_frames": "360",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "nb_frames": "564"
+        }
+      ],
+      "format": {
+        "duration": "12.000000",
+        "size": "6605434",
+        "bit_rate": "4403622"
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 12
+  },
+  "finishedAt": "2026-12-24T19:25:33.313Z"
+}

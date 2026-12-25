@@ -1,0 +1,24 @@
+{
+  "name": "sleepless-exchange-b1-poster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "B1 Visual Coding task package: a 12-second, code-generated flash poster for a fictional night exchange.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "browser:install": "playwright install chromium",
+    "test": "node --test tests/content.test.mjs tests/acceptance.test.mjs",
+    "test:content": "node --test tests/content.test.mjs",
+    "audio": "node scripts/build-audio.mjs",
+    "manifest": "node scripts/build-manifest.mjs",
+    "styleframes": "node scripts/export.mjs --stills 0.75,2.25,3.75,4.625,6.75,8.25,9.55,11.05",
+    "export": "node scripts/export.mjs",
+    "verify": "node scripts/export.mjs --stills 0.75,2.25,3.75,4.625,6.75,8.25,9.55,11.05 --out out"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

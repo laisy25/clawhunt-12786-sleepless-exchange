@@ -1,0 +1,34 @@
+{
+  "event": {
+    "title": "失眠者交易所",
+    "latin": "SLEEPLESS EXCHANGE",
+    "edition": "VOL. 03",
+    "tagline": "用一小时睡眠，换一段声音。",
+    "date": "2027.03.20",
+    "weekday": "SAT",
+    "doors": "00:00",
+    "close": "06:00",
+    "venue": "河岸仓库 3 号门",
+    "city": "上海",
+    "capacity": 60,
+    "admission": "带一小时没睡的时间",
+    "disclaimer": "虚构活动 / 非真实售票"
+  },
+  "copy": {
+    "hook": ["今晚", "不卖东西", "只换时间"],
+    "ledger": ["收睡眠", "放声音"],
+    "warning": ["不许睡着", "只许听"],
+    "final": "00:00 见",
+    "venue_note": "只开一晚",
+    "ticket_note": "NOT A TICKET",
+    "closing": "带上你没睡的那一小时"
+  },
+  "trades": [
+    { "id": "T-001", "give": "一场噩梦", "get": "一段白噪音", "icon": "moon" },
+    { "id": "T-002", "give": "凌晨三点", "get": "一首循环", "icon": "clock" },
+    { "id": "T-003", "give": "没回的消息", "get": "一张白纸", "icon": "message" },
+    { "id": "T-004", "give": "一句晚安", "get": "一次天亮", "icon": "sun" },
+    { "id": "T-005", "give": "半小时清醒", "get": "一盘磁带", "icon": "tape" },
+    { "id": "T-006", "give": "一个空白梦", "get": "一整夜低频", "icon": "wave" }
+  ]
+}

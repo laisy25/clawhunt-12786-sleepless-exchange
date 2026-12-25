@@ -1,0 +1,252 @@
+{
+  "generator": "scripts/build-manifest.mjs",
+  "note": "SHA-256 of package files. node_modules and generated out/ are intentionally excluded; inputs/styleframes/ includes the 8 target frames.",
+  "roots": [
+    "inputs",
+    "reference/assets",
+    "reference/dist",
+    "reference/src",
+    "scripts",
+    "tests",
+    "index.html",
+    "reference/index.html",
+    "package.json",
+    "package-lock.json"
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 530,
+      "sha256": "ab96953ecfd0f1e4c5c99141cadc04e82fd92ed4a0a3e0facbf2021c5ed0fb0e",
+      "license": "see LICENSE files"
+    },
+    {
+      "path": "inputs/audio/beat-map.json",
+      "bytes": 936,
+      "sha256": "3c8ced93dfeab307ec39eccd41f5134b9d505daab2a472d43a00e01a8f3756b6",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/audio/sleepless-exchange.wav",
+      "bytes": 2304044,
+      "sha256": "c701593ce73c3a1a1d0fef941f9f64419b5886d6e728b61abc7e308f1c2285fb",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/content.json",
+      "bytes": 1302,
+      "sha256": "8995ffbce6463ac082add4f90ca0b2fa51492b110162ee25522c36c80f672d53",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/design-tokens.json",
+      "bytes": 594,
+      "sha256": "f220f5e790de359598226b1d79a59ddcc5ee2a9121b3396b4859ad276e11d113",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/README.md",
+      "bytes": 878,
+      "sha256": "da89da17e373e3073940818ef6f67d7b5cd7f6c124f174187334113f916a1b45",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-01-0.75s.png",
+      "bytes": 1195951,
+      "sha256": "7010cf3923f732180f240bbba1c498f60bf1d506ef53fcc5188dea6d7ed20283",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-02-2.25s.png",
+      "bytes": 2021850,
+      "sha256": "0b095046debc96e1ad8769a778685c1ad81065cbaed7ac5c520926041d314bdd",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-03-3.75s.png",
+      "bytes": 2187149,
+      "sha256": "cfaeb5f5988ea6c0d9a9d9c96e55dffc479c39bd5829f948643c243b2de3ceda",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-04-4.625s.png",
+      "bytes": 1271943,
+      "sha256": "6632aa4570c79ca1cda48d45ba1182233ce427a896b09d2f683ffdc833384aa2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-05-6.75s.png",
+      "bytes": 1227508,
+      "sha256": "2c960bdfee90bac190e573dbeb3115d3e32a7aeeb498d57244b93d4926aef9b2",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-06-8.25s.png",
+      "bytes": 1829362,
+      "sha256": "65d1da1e953e70adfe4910954a8b5cd225e3a060b2acf52a49e1de3df51ced9c",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-07-9.55s.png",
+      "bytes": 1206703,
+      "sha256": "bb67b98422a650fad6f092878c83b7b83a3aab322a7bb7ec1f25b6d3203f24e6",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/kf-08-11.05s.png",
+      "bytes": 2052479,
+      "sha256": "78a8810eab7d14c61535191e6aa27a429ae903f6ca9d88150cfb6b62f490ae56",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "inputs/styleframes/styleframes.json",
+      "bytes": 1731,
+      "sha256": "66b155730bd811134ab08feb36d35c098024fea437c80719d1dbd3a508578357",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 1273,
+      "sha256": "ce37e049f51706699f28948e5fa492a580a19baf1853cfacb989fbc912e08409",
+      "license": "MIT (metadata; dependency licences separate)"
+    },
+    {
+      "path": "package.json",
+      "bytes": 905,
+      "sha256": "684cb2441acdf60328e6bd82656ad30fbfc8134cc1d9c5764bc5f86ea6ac5f6c",
+      "license": "MIT (metadata; dependency licences separate)"
+    },
+    {
+      "path": "reference/assets/favicon.svg",
+      "bytes": 290,
+      "sha256": "c1f1893c7a827d4a16c6ac2f9a98cbc7d70c0ccb5043f2994596af341664c53a",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "reference/assets/fonts/IBMPlexMono-Medium.ttf",
+      "bytes": 136704,
+      "sha256": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+      "license": "OFL-1.1 (third party; not relicensed)"
+    },
+    {
+      "path": "reference/assets/fonts/IBMPlexMono-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "license": "OFL-1.1 licence text"
+    },
+    {
+      "path": "reference/assets/fonts/IBMPlexMono-Regular.ttf",
+      "bytes": 135580,
+      "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "license": "OFL-1.1 (third party; not relicensed)"
+    },
+    {
+      "path": "reference/assets/fonts/SmileySans-LICENSE.txt",
+      "bytes": 4422,
+      "sha256": "9401f4050f1b66c26b6ccdc8b0e14a3c1cc37aac122eda84386f25854a9bec72",
+      "license": "OFL-1.1 licence text"
+    },
+    {
+      "path": "reference/assets/fonts/SmileySans-Oblique.ttf",
+      "bytes": 2629764,
+      "sha256": "b447d7e781f08bc95c4c9f23ba71ed2b8ebb639aa7184485c71c4ca5afcd25c4",
+      "license": "OFL-1.1 (third party; not relicensed)"
+    },
+    {
+      "path": "reference/assets/fonts/SmileySans-Oblique.woff2",
+      "bytes": 1150924,
+      "sha256": "731f22973349404b15a88a99ef3b5dd4104c0965c23b7e485c1f11e84fea99e2",
+      "license": "OFL-1.1 (third party; not relicensed)"
+    },
+    {
+      "path": "reference/dist/sleepless-exchange-1080x1920-30fps.mp4",
+      "bytes": 6605434,
+      "sha256": "12417b6000feb58f5a8ee06ee6329d96ba75312cb18626859274d85b05e8f9fe",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "reference/index.html",
+      "bytes": 7897,
+      "sha256": "621d0ba73d23b53d2432b6b6994c3c223d604d04c8a06abf3df8fdd6b7afbb65",
+      "license": "MIT"
+    },
+    {
+      "path": "reference/src/content.js",
+      "bytes": 6773,
+      "sha256": "35a528cc63cdb7b770ad6686f7feb2c42219126e476771ee462fab7b330416cd",
+      "license": "MIT"
+    },
+    {
+      "path": "reference/src/draw-frame.js",
+      "bytes": 34589,
+      "sha256": "eb20cee3e5888012a3214dd3dfc75eec49697d4d45f79db7fdf857e3f417ebd4",
+      "license": "MIT"
+    },
+    {
+      "path": "reference/src/main.js",
+      "bytes": 19812,
+      "sha256": "089770b519c0f11532f7b3d9576b3537f66e7dc97e58b25e9c474b9551769dc4",
+      "license": "MIT"
+    },
+    {
+      "path": "reference/src/style.css",
+      "bytes": 16928,
+      "sha256": "c3d108aa8bbae9a990197ec0d7b36979b9f59615757999b101c6770a1ba6182f",
+      "license": "MIT"
+    },
+    {
+      "path": "reference/src/textures.js",
+      "bytes": 1008,
+      "sha256": "1ceb325e476a56b7eba63096ab66b23ca7c410147e1c43612480dd1b3b6e8517",
+      "license": "MIT"
+    },
+    {
+      "path": "reference/src/timeline.js",
+      "bytes": 4281,
+      "sha256": "a6b1b349d845134af47753cf7d45efc899df702dc47cbbe0dae8c1d53f16196d",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/browser.mjs",
+      "bytes": 1617,
+      "sha256": "d116ee812102ccd8900fa85039164a80b77e44b15f84965ffee83846773de604",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/build-audio.mjs",
+      "bytes": 9538,
+      "sha256": "9e10299da47fcd34c8c9d54c8af3ea128145bf0d5c4ce33e000e26a088721bfd",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/build-manifest.mjs",
+      "bytes": 2610,
+      "sha256": "d1593734fc1856ec63bd9eabe163ff7649a4f9b19d1d6518e6004b3c65fd9415",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/export.mjs",
+      "bytes": 7591,
+      "sha256": "f0c24b91e385031397742f98caaf1faa1ccd9b5ba03214d9e1f164e186fa8df0",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/serve.mjs",
+      "bytes": 4992,
+      "sha256": "064c3d3fe68c289761a6ad079e542a01c89bc2784e6add6c6dfbe8d68a02c842",
+      "license": "MIT"
+    },
+    {
+      "path": "tests/acceptance.test.mjs",
+      "bytes": 21822,
+      "sha256": "c210e365bfd81597deeddbe47e41abe079bbaa6fe615e74b6e0698d18eb5682b",
+      "license": "MIT"
+    },
+    {
+      "path": "tests/content.test.mjs",
+      "bytes": 6566,
+      "sha256": "e9c4ab61b48a29ea04245e6d1c78d5661d5c53caadfef69e20fc04cd7c356ddd",
+      "license": "MIT"
+    }
+  ]
+}

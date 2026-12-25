@@ -1,0 +1,27 @@
+{
+  "canvas": { "width": 1080, "height": 1920, "fps": 30, "duration": 12 },
+  "palette": {
+    "ink": "#0C0B09",
+    "paper": "#F2EBDD",
+    "signal": "#FF4B1F",
+    "acid": "#E8FF3A",
+    "muted": "#9B9382"
+  },
+  "safeArea": { "top": 96, "bottom": 168, "side": 72 },
+  "grid": { "columns": 12, "margin": 72, "gutter": 24 },
+  "type": {
+    "display": "Smiley Sans",
+    "mono": "IBM Plex Mono"
+  },
+  "motion": {
+    "bpm": 120,
+    "beatSeconds": 0.5,
+    "maxLuminanceCutsPerSecond": 3
+  },
+  "export": {
+    "container": "mp4",
+    "video": "h264",
+    "audio": "aac",
+    "crf": 18
+  }
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="失眠者交易所：12 秒代码生成快闪海报的参考实现与验收视图。">
+  <title>失眠者交易所 / SLEEPLESS EXCHANGE — Reference Master</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SE</div>
+        <div>
+          <p class="eyebrow">B1 / VISUAL CODING / TASK 03775</p>
+          <h1>失眠者交易所</h1>
+          <p class="brand-sub">SLEEPLESS EXCHANGE <span aria-hidden="true">/</span> REFERENCE MASTER</p>
+        </div>
+      </div>
+      <dl class="topbar-meta" aria-label="作品规格">
+        <div><dt>FORMAT</dt><dd>9:16</dd></div>
+        <div><dt>RUNTIME</dt><dd>12.0s</dd></div>
+        <div><dt>FRAMES</dt><dd>360</dd></div>
+        <div><dt>BPM</dt><dd>120</dd></div>
+      </dl>
+    </header>
+
+    <main class="layout">
+      <section class="viewer" aria-labelledby="viewerTitle">
+        <div class="section-head">
+          <h2 id="viewerTitle">REFERENCE PLAYER</h2>
+          <span class="section-aside">代码渲染 <span aria-hidden="true">/</span> 非视频替换</span>
+        </div>
+
+        <div class="stage" id="stage">
+          <canvas id="poster" width="1080" height="1920" role="img" aria-label="失眠者交易所快闪海报"></canvas>
+          <div class="safe-overlay" id="safeOverlay" aria-hidden="true" hidden>
+            <div class="safe-label">SAFE / 6.67% &nbsp; 96px / 168px</div>
+            <div class="safe-grid" aria-hidden="true"></div>
+          </div>
+          <div class="stage-badge" id="stageBadge"><span class="live-dot" aria-hidden="true"></span><span id="stageBadgeText">PREVIEW</span></div>
+          <div class="stage-loading" id="loading">正在装载字体与素材…</div>
+          <div class="stage-error" id="error" role="alert" hidden></div>
+        </div>
+
+        <div class="transport" aria-label="播放控制">
+          <div class="transport-main">
+            <button class="btn btn-play" id="playBtn" type="button" aria-label="播放">
+              <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              <span id="playLabel">播放</span>
+            </button>
+            <button class="btn btn-square" id="restartBtn" type="button" aria-label="回到开头">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 9.4l1.9-.6A5 5 0 1 0 12 7v3L7 6l5-4v3z"/></svg>
+            </button>
+          </div>
+
+          <div class="scrub-block">
+            <div class="scrub-head">
+              <output id="timecode" for="scrub">00:00.00</output>
+              <span id="sceneNow">01 / 08</span>
+            </div>
+            <input id="scrub" type="range" min="0" max="12" step="0.001" value="0" aria-label="时间轴，0 到 12 秒">
+            <div class="scrub-ticks" id="scrubTicks" aria-hidden="true"></div>
+          </div>
+
+          <div class="transport-tools">
+            <button class="btn btn-tool" id="muteBtn" type="button" aria-label="静音" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2-3.7v7.4a4.5 4.5 0 0 0 2-3.7zm-2-7.7v2.1a6.5 6.5 0 0 1 0 11.2v2.1a8.5 8.5 0 0 0 0-15.4z"/></svg>
+              <span id="muteLabel">静音</span>
+            </button>
+            <button class="btn btn-tool" id="loopBtn" type="button" aria-label="循环播放" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+              <span>循环</span>
+            </button>
+            <button class="btn btn-tool" id="safeBtn" type="button" aria-label="显示安全区" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 4v-4h2v6h-6v-2h4z"/></svg>
+              <span>安全区</span>
+            </button>
+            <button class="btn btn-tool btn-export" id="exportBtn" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4L12 17l-6-6 1.4-1.4L11 13.2V3zM5 19h14v2H5z"/></svg>
+              <span>导出当前帧</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="sound-hint" id="soundHint" hidden>浏览器拦截了自动播放声音，画面保持运行。点“取消静音”即可开启声轨。</p>
+
+        <div class="storyboard-block">
+          <div class="section-head section-head-small">
+            <h2>STORYBOARD</h2>
+            <span class="section-aside">30 fps / 45 frames / 6 cards</span>
+          </div>
+          <div class="storyboard" id="storyboard" aria-label="分镜缩略图"></div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel" aria-labelledby="runTitle">
+          <div class="section-head section-head-small">
+            <h2 id="runTitle">RUN OF SHOW</h2>
+            <span class="section-aside">8 scenes / 12 s</span>
+          </div>
+          <ol class="scene-list" id="sceneList"></ol>
+        </section>
+
+        <section class="panel" aria-labelledby="ledgerTitle">
+          <div class="section-head section-head-small">
+            <h2 id="ledgerTitle">TRADE LEDGER</h2>
+            <span class="section-aside">inputs/content.json</span>
+          </div>
+          <div class="trade-list" id="tradeList"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="specTitle">
+          <div class="section-head section-head-small">
+            <h2 id="specTitle">SPEC</h2>
+            <span class="section-aside">checked in tests</span>
+          </div>
+          <dl class="spec-grid">
+            <div><dt>CANVAS</dt><dd>1080 × 1920</dd></div>
+            <div><dt>FRAME RATE</dt><dd>30 fps</dd></div>
+            <div><dt>TRADE CARDS</dt><dd>6 cards / 45 f</dd></div>
+            <div><dt>AUDIO</dt><dd>12.000 s / 48 kHz</dd></div>
+            <div><dt>EXPORT</dt><dd>H.264 + AAC</dd></div>
+            <div><dt>OFFLINE</dt><dd>ready</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel keys" aria-labelledby="keysTitle">
+          <div class="section-head section-head-small">
+            <h2 id="keysTitle">KEYS</h2>
+          </div>
+          <p><kbd>Space</kbd> 播放 / 暂停</p>
+          <p><kbd>←</kbd> <kbd>→</kbd> 前后 0.1 s</p>
+          <p><kbd>1</kbd>–<kbd>8</kbd> 跳转章节</p>
+          <p><kbd>G</kbd> 安全区 <span aria-hidden="true">/</span> <kbd>M</kbd> 静音</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>虚构夜间活动 <span aria-hidden="true">/</span> 原创合成素材 <span aria-hidden="true">/</span> 代码 MIT · 媒体 CC BY 4.0</p>
+      <nav aria-label="任务包文档">
+        <a href="../README.md">README</a>
+        <a href="../TASK.md">TASK</a>
+        <a href="../rubric.md">RUBRIC</a>
+        <a href="../briefs/original-request.md">ORIGINAL BRIEF</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div id="liveStatus" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p class="noscript">这个参考成品需要启用 JavaScript 才能渲染 Canvas 画面。</p></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

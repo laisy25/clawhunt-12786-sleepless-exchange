@@ -1,0 +1,21 @@
+{
+  "bpm": 120,
+  "duration": 12,
+  "fps": 30,
+  "audio": "sleepless-exchange.wav",
+  "generator": "scripts/build-audio.mjs",
+  "description": "Synthesized 12 s stereo bed. No samples, loops or third-party recordings.",
+  "sceneMarks": [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 11.4, 12],
+  "tradeCards": { "start": 4.5, "step": 0.25, "count": 6, "framesAt30fps": [8, 7, 8, 7, 8, 7], "totalFrames": 45 },
+  "cues": [
+    { "t": 0.0, "kind": "tick", "note": "clock starts" },
+    { "t": 1.5, "kind": "impact", "note": "title cut" },
+    { "t": 3.0, "kind": "impact", "note": "exchange cut" },
+    { "t": 4.5, "kind": "stutter", "note": "six trade cards" },
+    { "t": 6.0, "kind": "impact", "note": "hours cut" },
+    { "t": 7.5, "kind": "impact", "note": "venue cut" },
+    { "t": 9.0, "kind": "raise", "note": "warning cut" },
+    { "t": 10.5, "kind": "resolve", "note": "lockup" },
+    { "t": 11.4, "kind": "stop", "note": "end card" }
+  ]
+}

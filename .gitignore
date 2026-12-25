@@ -1,0 +1,9 @@
+node_modules/
+out/
+out2/
+_downloads/
+*.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
