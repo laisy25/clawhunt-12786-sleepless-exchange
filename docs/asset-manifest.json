@@ -184,8 +184,8 @@
     },
     {
       "path": "reference/src/main.js",
-      "bytes": 20520,
-      "sha256": "1fb1f69d41b5c9ca41bdc8b40902baaee3edf18da17980d77da6359f633769e1",
+      "bytes": 21334,
+      "sha256": "a611865e1660a48d3d4a965cf1bd32fc1f11dbf7fe1a3d0890d37a72dc640d78",
       "license": "MIT"
     },
     {
@@ -204,6 +204,12 @@
       "path": "reference/src/timeline.js",
       "bytes": 4281,
       "sha256": "a6b1b349d845134af47753cf7d45efc899df702dc47cbbe0dae8c1d53f16196d",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/_livecheck.mjs",
+      "bytes": 1335,
+      "sha256": "cb76a3774ec839ae0ee6f84607a7d7a711e243826a26a66ec24d34a873a452b9",
       "license": "MIT"
     },
     {
@@ -244,8 +250,8 @@
     },
     {
       "path": "tests/acceptance.test.mjs",
-      "bytes": 22159,
-      "sha256": "d65eac9fccdac99a7bc30f3dcf91d62e6e6d17ade4e32933866d8509510baaf7",
+      "bytes": 22187,
+      "sha256": "9c1245105c70ed674a3a3c7b42954e9eab64be0c30c29c730141a8be675984ea",
       "license": "MIT"
     },
     {

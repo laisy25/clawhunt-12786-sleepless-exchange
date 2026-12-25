@@ -512,13 +512,38 @@ function showError(error) {
   window.__flashError = error;
 }
 
-function initAudio() {
-  audio = new Audio(new URL('../../inputs/audio/sleepless-exchange.wav', import.meta.url).href);
+async function initAudio() {
+  audio = new Audio();
   audio.preload = 'auto';
   audio.loop = state.loop;
   audio.volume = 0.9;
   audio.addEventListener('error', showSoundHint);
+  const direct = new URL('../../inputs/audio/sleepless-exchange.wav', import.meta.url).href;
+  try {
+    // Load the 2.3 MB bed once at boot so play() starts without a cold-media
+    // delay that would make the visual clock lead the audio.
+    const response = await fetch(direct, { cache: 'force-cache' });
+    if (!response.ok) throw new Error(`audio HTTP ${response.status}`);
+    audio.src = URL.createObjectURL(await response.blob());
+  } catch {
+    audio.src = direct;
+  }
   audio.load();
+  await new Promise((resolve) => {
+    if (audio.readyState >= 1) {
+      resolve();
+      return;
+    }
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    audio.addEventListener('loadedmetadata', done, { once: true });
+    audio.addEventListener('error', done, { once: true });
+    window.setTimeout(done, 4000);
+  });
 }
 
 function bindEvents() {
@@ -637,9 +662,8 @@ async function boot() {
     els.poster.width = state.tokens.canvas.width;
     els.poster.height = state.tokens.canvas.height;
 
-    initAudio();
-    buildUI();
-    state.ready = true;
+    await initAudio();
+    buildUI();    state.ready = true;
     document.body.dataset.ready = 'true';
     draw();
     updateUI();

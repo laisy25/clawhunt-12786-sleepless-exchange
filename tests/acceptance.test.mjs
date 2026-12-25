@@ -396,7 +396,7 @@ test('reference acceptance', { timeout: 420000 }, async (t) => {
     await t.test('the page console is clean during these interactions', async () => {
       assert.deepEqual(pageErrors, []);
       assert.deepEqual(consoleErrors, []);
-      const external = requests.filter((url) => !url.startsWith(server.url) && !url.startsWith('data:'));
+      const external = requests.filter((url) => !url.startsWith(server.url) && !url.startsWith('data:') && !url.startsWith('blob:'));
       assert.deepEqual(external, [], 'runtime must not request remote resources');
       await page.screenshot({ path: resolve(root, 'out/test-artifacts/page.png'), fullPage: true });
     });
