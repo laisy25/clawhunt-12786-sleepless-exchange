@@ -41,8 +41,12 @@ The live GitHub Pages player was opened in headless Chrome 159 on 2026-12-25:
   `失眠者交易所 / SLEEPLESS EXCHANGE — Reference Master`.
 - No page errors or console errors.
 - `renderAt(5.125)` reported scene 3, trade index 2, trade id `T-003`.
-- Clicking play advanced the visual clock; the audio element loaded 12 s of
-  metadata and played in sync (the repository test asserts a <0.06 s difference
-  after startup and after a 7.0 s seek).
+- Clicking play advanced the visual clock; after 0.9 s the state was
+  `time=0.9177`, `audio.currentTime=0.8862` (difference 0.0315 s). After a seek
+  to 7.0 s and another 0.45 s, `time=7.4502`, `audio.currentTime=7.4170`
+  (difference 0.0332 s). The audio duration was 12 s and the audio was unpaused,
+  readyState 4. This is inside the repository's <0.06 s test threshold.
+- The live check was run against commit `6d1b666`; the repository test asserts
+  the same <0.06 s threshold after startup and after a 7.0 s seek.
 - The same page, code and assets are reproducible locally from this repository
   with `npm ci && npm run dev` (or `npm run verify` for the export).
