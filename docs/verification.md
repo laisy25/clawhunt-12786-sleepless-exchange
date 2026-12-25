@@ -9,6 +9,7 @@
 
 ```powershell
 npm ci --no-audit --no-fund   # added 2 packages
+npm run doctor               # ok:true, Chrome 159.0.8154.113, ffmpeg/ffprobe 8.0.1
 npm test
 ```
 

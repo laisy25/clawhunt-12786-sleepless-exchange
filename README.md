@@ -6,7 +6,7 @@
 **在线参考播放器（GitHub Pages）**：<https://laisy25.github.io/clawhunt-12786-sleepless-exchange/reference/>  
 **完整渲染 MP4**：[reference/dist/sleepless-exchange-1080x1920-30fps.mp4](reference/dist/sleepless-exchange-1080x1920-30fps.mp4)
 
-本仓库只包含题包与许可证；不包含内部投标、评审或定价记录。公开范围、来源与限制见 [docs/provenance.md](docs/provenance.md) 和 [docs/environment.md](docs/environment.md)。
+本仓库只包含题包与许可证；不包含内部投标、评审或定价记录。公开范围、来源与限制见 [docs/publication.md](docs/publication.md)、[docs/provenance.md](docs/provenance.md) 和 [docs/environment.md](docs/environment.md)。
 
 ![参考播放器：5.12 s 的第三张交换卡、数据账本与 8 张分镜](docs/reference-player.png)
 
@@ -27,12 +27,15 @@
 | 4. 素材来源与授权覆盖训练和改写 | 逐文件清单、生成脚本、SHA-256 与许可见 [docs/provenance.md](docs/provenance.md)；CC BY 4.0 正文在 [licenses/CC-BY-4.0.txt](licenses/CC-BY-4.0.txt) |
 | 5. 指定场景/题型，不与其他单重复 | 场景为 12 秒竖版快闪海报；原创概念「收睡眠/放声音」交易所 + 票据/流水系统。未复用团队既有 B1 网页或视频题资产，见 [docs/uniqueness.md](docs/uniqueness.md) |
 
+三轮 brief 到场景、测试和 rubric 的逐条映射见 [docs/traceability.md](docs/traceability.md)。
+
 ## 快速开始
 
-环境：Node.js ≥ 20、Chrome 或 Edge；导出 MP4 另需 FFmpeg/ffprobe。参考渲染在 Chromium 实现，未在 Firefox/Safari 上验证。
+环境：Node.js ≥ 20、Chrome 或 Edge；导出 MP4 另需 FFmpeg/ffprobe。`npm run doctor` 会实际启动浏览器并报告 Node、Chrome、FFmpeg 版本，同时给出缺失项的安装命令。参考渲染在 Chromium 实现，未在 Firefox/Safari 上验证；Windows 11 是实测平台，Linux/macOS 使用同一命令路径但未做逐像素验证。
 
 ```bash
 npm ci
+npm run doctor         # Node / browser / ffmpeg / ffprobe 自检
 # 如果机器上没有 Chrome/Edge：
 npm run browser:install
 npm run dev            # http://127.0.0.1:4173/reference/
@@ -67,7 +70,7 @@ reference/
 rubric.md                       视觉/功能/定量/资产/题包的是/否 rubric
 tests/                          schema/timeline/音频单测 + 浏览器验收
 scripts/                        build-audio / export / serve / browser
-docs/                           provenance / environment / verification / uniqueness
+docs/                           provenance / environment / traceability / verification / uniqueness / publication
 licenses/                       CC BY 4.0 法律文本
 ```
 

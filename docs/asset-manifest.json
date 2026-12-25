@@ -112,8 +112,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 905,
-      "sha256": "684cb2441acdf60328e6bd82656ad30fbfc8134cc1d9c5764bc5f86ea6ac5f6c",
+      "bytes": 946,
+      "sha256": "533d8b335a305e90772cff35bd09228f4b740821b4e9a1becf56bb7273f8c79e",
       "license": "MIT (metadata; dependency licences separate)"
     },
     {
@@ -208,8 +208,8 @@
     },
     {
       "path": "scripts/browser.mjs",
-      "bytes": 1617,
-      "sha256": "d116ee812102ccd8900fa85039164a80b77e44b15f84965ffee83846773de604",
+      "bytes": 1954,
+      "sha256": "5910bf2378a89a04013c1d38c43b18277e510cabf269ee7a1ba80206a25e6aa9",
       "license": "MIT"
     },
     {
@@ -222,6 +222,12 @@
       "path": "scripts/build-manifest.mjs",
       "bytes": 2610,
       "sha256": "d1593734fc1856ec63bd9eabe163ff7649a4f9b19d1d6518e6004b3c65fd9415",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts/doctor.mjs",
+      "bytes": 1937,
+      "sha256": "0ca3d4f0b0823c32d6abc654392ea48c4cb7a9c5b56f7707bca36582073adad6",
       "license": "MIT"
     },
     {

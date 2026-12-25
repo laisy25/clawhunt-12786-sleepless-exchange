@@ -20,6 +20,18 @@ export function findSystemBrowser() {
   return candidates.find((candidate) => existsSync(candidate)) ?? null;
 }
 
+export function findBrowserExecutable() {
+  const system = findSystemBrowser();
+  if (system) return system;
+  try {
+    const bundled = chromium.executablePath();
+    if (bundled && existsSync(bundled)) return bundled;
+  } catch {
+    // Playwright's bundled browser is optional; the host browser may be used.
+  }
+  return null;
+}
+
 export async function launchBrowser() {
   // Rasterize the Canvas on the CPU. Chromium can produce different
   // anti-aliased pixels for rotated/scaled 2D drawing across GPU-backed runs;
@@ -29,7 +41,7 @@ export async function launchBrowser() {
     '--disable-accelerated-2d-canvas',
     '--force-device-scale-factor=1',
   ];
-  const executablePath = findSystemBrowser();
+  const executablePath = findBrowserExecutable();
   if (executablePath) {
     return chromium.launch({ headless: true, executablePath, args });
   }
